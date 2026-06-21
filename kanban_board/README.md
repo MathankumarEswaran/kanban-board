@@ -1,73 +1,96 @@
-# React + TypeScript + Vite
+﻿# Kanban Board - Task Management App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript kanban board app built with Vite, Tailwind CSS, and drag-and-drop support via `@dnd-kit`.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Create, edit, and delete tasks
+- Move tasks between columns using drag and drop
+- Persist tasks in `localStorage`
+- Global state managed with React Context
+- Responsive UI styled with Tailwind CSS
+- Task details displayed in a modal
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Install dependencies
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Run locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Open the local URL shown in the terminal (usually `http://localhost:5173`).
+
+### Build for production
+
+```bash
+npm run build
+```
+
+### Preview production build
+
+```bash
+npm run preview
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+```text
+src
+├── App.tsx
+├── main.tsx
+├── index.css
+├── components
+│   ├── Board.tsx
+│   ├── Column.tsx
+│   ├── Navbar.tsx
+│   ├── TaskCard.tsx
+│   ├── TaskForm.tsx
+│   └── TaskModal.tsx
+├── context
+│   └── TaskContext.tsx
+├── hooks
+│   └── useLocalStorage.ts
+└── utils
+    └── constants.ts
+```
+
+## Scripts
+
+- `npm run dev` — start the development server
+- `npm run build` — build the app for production
+- `npm run preview` — preview the production build locally
+- `npm run lint` — run ESLint checks
+
+## Deployment Notes
+
+This app can be deployed to services such as GitHub Pages, Netlify, Vercel, or Cloudflare Pages. After building with `npm run build`, deploy the generated `dist` folder.
+
+## GitHub Repository
+
+To publish the project to GitHub, create a repository and run:
+
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/kanban-board.git
+git branch -M main
+git push -u origin main
+```
+
+Replace `YOUR_USERNAME` with your GitHub username.
+
+## Notes
+
+- The app uses `localStorage` to keep tasks after browser refresh.
+- The repository is configured as a private project by default in `package.json`.
